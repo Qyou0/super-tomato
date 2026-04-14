@@ -1,0 +1,60 @@
+{include file="public/header"}
+
+<section class="page-banner">
+    <div class="container"><h1>留言板</h1><p>我们期待听到您的声音</p></div>
+</section>
+
+<section class="section message-page">
+    <div class="container">
+        <div class="message-form-wrap">
+            <form id="messageForm" class="message-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>姓名 <span class="required">*</span></label>
+                        <input type="text" name="name" placeholder="请输入您的姓名" required>
+                    </div>
+                    <div class="form-group">
+                        <label>电话</label>
+                        <input type="text" name="phone" placeholder="请输入联系电话">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>邮箱</label>
+                        <input type="email" name="email" placeholder="请输入邮箱地址">
+                    </div>
+                    <div class="form-group">
+                        <label>主题</label>
+                        <input type="text" name="title" placeholder="请输入留言主题">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>留言内容 <span class="required">*</span></label>
+                    <textarea name="content" rows="6" placeholder="请输入留言内容" required></textarea>
+                </div>
+                <div class="form-group">
+                    <button type="submit" class="btn">提交留言</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+{include file="public/footer"}
+<script>
+document.getElementById('messageForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var formData = new FormData(this);
+    fetch('/message/submit', {
+        method: 'POST',
+        body: formData
+    }).then(res => res.json()).then(data => {
+        if(data.code === 1){
+            alert(data.msg);
+            document.getElementById('messageForm').reset();
+        } else {
+            alert(data.msg);
+        }
+    }).catch(() => { alert('提交失败，请稍后再试'); });
+});
+</script>

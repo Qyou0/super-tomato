@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>{if condition="$info??0"}编辑角色组{else/}添加角色组{/if}</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/layui/2.8.18/css/layui.min.css">
+</head>
+<body>
+<div style="padding:15px">
+    <div class="layui-card">
+        <div class="layui-card-header">{if condition="$info??0"}编辑角色组{else/}添加角色组{/if}</div>
+        <div class="layui-card-body">
+            <form class="layui-form" action="{if condition="$info??0"}/admin/group/edit/{$info.id}{else/}/admin/group/add{/if}" method="post">
+                <div class="layui-form-item">
+                    <label class="layui-form-label">分组名称</label>
+                    <div class="layui-input-block" style="width:400px">
+                        <input type="text" name="title" value="{$info.title|default=''}" placeholder="请输入分组名称" class="layui-input" lay-verify="required">
+                    </div>
+                </div>
+                <div class="layui-form-item">
+                    <label class="layui-form-label">权限规则</label>
+                    <div class="layui-input-block" style="width:600px;max-height:400px;overflow-y:auto;border:1px solid #e6e6e6;padding:10px;border-radius:2px">
+                        <div id="ruleTree"></div>
+                    </div>
+                </div>
+                <div class="layui-form-item">
+                    <label class="layui-form-label">状态</label>
+                    <div class="layui-input-block">
+                        <input type="checkbox" name="status" value="1" lay-skin="switch" lay-text="启用|禁用" {if condition="($info.status ?? 1) == 1"}checked{/if}>
+                    </div>
+                </div>
+                <div class="layui-form-item">
+                    <div class="layui-input-block">
+                        <button class="layui-btn" lay-submit lay-filter="submit">提交</button>
+                        <button type="button" class="layui-btn layui-btn-primary" onclick="history.back()">返回</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/layui/2.8.18/layui.min.js"></script>
+<script>
+var groupRules = {:json_encode($group_rules ?? [])};
+var isSuper = {if condition="($info.rules ?? '') === '*'"}true{else/}false{/if};
+function renderRules(rules, level){
+    var html = '';
+    for(var i=0;i<rules.length;i++){
+        var r = rules[i];
+        var checked = isSuper || groupRules.indexOf(String(r.id))>-1 ? 'checked' : '';
+        var pad = level * 20;
+        html += '<div style="padding:5px 0 5px '+pad+'px">';
+        html += '<input type="checkbox" name="rules[]" value="'+r.id+'" title="'+r.title+'" '+checked+' lay-skin="primary">';
+        if(r.children && r.children.length>0){
+            html += '</div>';
+            html += renderRules(r.children, level+1);
+        } else {
+            html += '</div>';
+        }
+    }
+    return html;
+}
+var rulesData = {:json_encode($rules ?? [])};
+document.getElementById('ruleTree').innerHTML = renderRules(rulesData, 0);
+layui.use(['form','layer'], function(){
+    var form = layui.form;
+    var layer = layui.layer;
+    form.render();
+    form.on('submit(submit)', function(data){
+        $.ajax({
+            url: data.form.action,
+            type: 'POST',
+            data: data.field,
+            dataType: 'json',
+            success: function(res){
+                if(res.code===1){
+                    layer.msg(res.msg,{icon:1},function(){
+                        location.href = res.url || '/admin/group';
+                    });
+                } else {
+                    layer.msg(res.msg,{icon:2});
+                }
+            }
+        });
+        return false;
+    });
+});
+</script>
+</body>
+</html>

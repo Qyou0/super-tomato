@@ -1,0 +1,33 @@
+{include file="public/header"}
+
+<section class="page-banner">
+    <div class="container"><h1>产品中心</h1><p>为您提供专业的科技产品与解决方案</p></div>
+</section>
+
+<section class="section product-list">
+    <div class="container">
+        <div class="category-filter">
+            <a href="/product" class="{if condition="$category_id == 0"}active{/if}">全部</a>
+            {volist name="categories" id="cat"}
+            <a href="/product?category_id={$cat.id}" class="{if condition="$category_id == $cat.id"}active{/if}">{$cat.name}</a>
+            {/volist}
+        </div>
+        <div class="product-grid">
+            {volist name="list" id="product"}
+            <div class="product-card">
+                <div class="product-img">
+                    {if condition="$product.cover"}<img src="{$product.cover}" alt="{$product.title}">{else/}<div class="product-img-placeholder">{$product.title|mb_substr=0,1}</div>{/if}
+                </div>
+                <div class="product-info">
+                    <h3><a href="/product/{$product.id}">{$product.title}</a></h3>
+                    <p>{$product.description|mb_substr=0,60}</p>
+                    {if condition="$product.price > 0"}<span class="price">￥{$product.price}</span>{else/}<span class="price">面议</span>{/if}
+                </div>
+            </div>
+            {/volist}
+        </div>
+        <div class="pagination">{$list|raw}</div>
+    </div>
+</section>
+
+{include file="public/footer"}

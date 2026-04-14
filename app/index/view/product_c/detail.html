@@ -1,0 +1,44 @@
+{include file="public/header"}
+
+<section class="page-banner">
+    <div class="container"><h1>{$info.title}</h1><p>{$info.description}</p></div>
+</section>
+
+<section class="section product-detail">
+    <div class="container">
+        <div class="detail-main">
+            <div class="detail-img">
+                {if condition="$info.cover"}<img src="{$info.cover}" alt="{$info.title}">{/if}
+            </div>
+            <div class="detail-info">
+                <h2>{$info.title}</h2>
+                <p class="detail-desc">{$info.description}</p>
+                {if condition="$info.price > 0"}<p class="detail-price">价格：￥{$info.price}</p>{else/}<p class="detail-price">价格：面议</p>{/if}
+                <p>联系电话：{$contact.company_phone|default=''}</p>
+            </div>
+        </div>
+        <div class="detail-content">
+            {$info.content|raw}
+        </div>
+        {if condition="count($related) > 0"}
+        <div class="related-products">
+            <h3>相关产品</h3>
+            <div class="product-grid">
+                {volist name="related" id="item"}
+                <div class="product-card">
+                    <div class="product-img">
+                        {if condition="$item.cover"}<img src="{$item.cover}" alt="{$item.title}">{else/}<div class="product-img-placeholder">{$item.title|mb_substr=0,1}</div>{/if}
+                    </div>
+                    <div class="product-info">
+                        <h3><a href="/product/{$item.id}">{$item.title}</a></h3>
+                        <p>{$item.description|mb_substr=0,60}</p>
+                    </div>
+                </div>
+                {/volist}
+            </div>
+        </div>
+        {/if}
+    </div>
+</section>
+
+{include file="public/footer"}

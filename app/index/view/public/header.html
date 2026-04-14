@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{$page_title|default='首页'} - {$site.site_name|default='企业官网'}</title>
+    <meta name="keywords" content="{$site.site_keywords|default=''}">
+    <meta name="description" content="{$site.site_description|default=''}">
+    <link rel="stylesheet" href="/static/index/css/style.css">
+</head>
+<body>
+<header class="header">
+    <div class="container">
+        <div class="logo">
+            <a href="/">{$site.site_name|default='企业官网'}</a>
+        </div>
+        <nav class="nav">
+            {volist name="nav_list" id="nav"}
+            <a href="{$nav.url}" class="nav-link {if condition="$page_title == $nav.name"}active{/if}">{$nav.name}</a>
+            {/volist}
+        </nav>
+        <div class="mobile-menu-btn" onclick="document.querySelector('.nav').classList.toggle('show')">
+            <span></span><span></span><span></span>
+        </div>
+    </div>
+</header>
+<main class="main">

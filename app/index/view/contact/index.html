@@ -1,0 +1,42 @@
+{include file="public/header"}
+
+<section class="page-banner">
+    <div class="container"><h1>联系我们</h1><p>期待与您的合作</p></div>
+</section>
+
+<section class="section contact-page">
+    <div class="container">
+        <div class="contact-grid">
+            <div class="contact-info">
+                <h2>联系方式</h2>
+                <div class="contact-item">
+                    <h4>公司名称</h4>
+                    <p>{$contact.company_name|default=''}</p>
+                </div>
+                <div class="contact-item">
+                    <h4>联系电话</h4>
+                    <p>{$contact.company_phone|default=''}</p>
+                </div>
+                <div class="contact-item">
+                    <h4>联系邮箱</h4>
+                    <p>{$contact.company_email|default=''}</p>
+                </div>
+                <div class="contact-item">
+                    <h4>传真号码</h4>
+                    <p>{$contact.company_fax|default=''}</p>
+                </div>
+                <div class="contact-item">
+                    <h4>公司地址</h4>
+                    <p>{$contact.company_address|default=''}</p>
+                </div>
+            </div>
+            <div class="contact-form">
+                <h2>在线咨询</h2>
+                <p>如有任何问题，请给我们留言，我们会尽快回复您！</p>
+                <a href="/message" class="btn">前往留言板</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+{include file="public/footer"}

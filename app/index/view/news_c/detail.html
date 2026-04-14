@@ -1,0 +1,24 @@
+{include file="public/header"}
+
+<section class="page-banner">
+    <div class="container"><h1>{$info.title}</h1><p>{$info.description}</p></div>
+</section>
+
+<section class="section news-detail">
+    <div class="container">
+        <div class="detail-meta">
+            <span>作者：{$info.author}</span>
+            <span>时间：{$info.create_time}</span>
+            <span>浏览：{$info.views}</span>
+        </div>
+        <div class="detail-content">
+            {$info.content|raw}
+        </div>
+        <div class="detail-nav">
+            {if condition="$prev"}<a href="/news/{$prev.id}" class="prev">上一篇：{$prev.title}</a>{else/}<span class="prev">没有了</span>{/if}
+            {if condition="$next"}<a href="/news/{$next.id}" class="next">下一篇：{$next.title}</a>{else/}<span class="next">没有了</span>{/if}
+        </div>
+    </div>
+</section>
+
+{include file="public/footer"}

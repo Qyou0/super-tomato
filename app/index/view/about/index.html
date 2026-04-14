@@ -1,0 +1,33 @@
+{include file="public/header"}
+
+<section class="page-banner">
+    <div class="container"><h1>关于我们</h1><p>了解我们的故事与使命</p></div>
+</section>
+
+<section class="section about-content">
+    <div class="container">
+        <div class="about-text">
+            {$about_content|raw}
+        </div>
+        <div class="about-info">
+            <div class="info-card">
+                <h3>公司名称</h3>
+                <p>{$contact.company_name|default=''}</p>
+            </div>
+            <div class="info-card">
+                <h3>联系电话</h3>
+                <p>{$contact.company_phone|default=''}</p>
+            </div>
+            <div class="info-card">
+                <h3>联系邮箱</h3>
+                <p>{$contact.company_email|default=''}</p>
+            </div>
+            <div class="info-card">
+                <h3>公司地址</h3>
+                <p>{$contact.company_address|default=''}</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+{include file="public/footer"}

@@ -29,12 +29,17 @@
         </div>
     </form>
 </div>
+<script>
+if (top !== self) {
+    top.location.href = '/admin/login';
+}
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/layui/2.8.18/layui.min.js"></script>
 <script>
 layui.use(['form','layer'], function(){
     var form = layui.form;
     var layer = layui.layer;
-    {if condition="$error"}
+    {if $error}
     layer.msg('{$error}', {icon:2});
     {/if}
 });

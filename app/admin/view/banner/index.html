@@ -18,9 +18,10 @@
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/layui/2.8.18/layui.min.js"></script>
 <script>
-layui.use(['table','layer'], function(){
+layui.use(['table','layer','jquery'], function(){
     var table = layui.table;
     var layer = layui.layer;
+    var $ = layui.jquery;
     table.render({
         elem: '#listTable',
         url: '/admin/banner',

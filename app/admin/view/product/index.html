@@ -26,10 +26,11 @@
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/layui/2.8.18/layui.min.js"></script>
 <script>
-layui.use(['table','layer','form'], function(){
+layui.use(['table','layer','form','jquery'], function(){
     var table = layui.table;
     var layer = layui.layer;
     var form = layui.form;
+    var $ = layui.jquery;
     table.render({
         elem: '#listTable',
         url: '/admin/product',
@@ -58,13 +59,19 @@ layui.use(['table','layer','form'], function(){
             location.href = '/admin/product/edit/'+data.id;
         } else if(obj.event === 'del'){
             layer.confirm('确定删除该产品？', function(index){
+                var loadIndex = layer.load(2);
                 $.post('/admin/product/del',{id:data.id},function(res){
+                    layer.close(loadIndex);
                     if(res.code===1){
                         layer.msg(res.msg,{icon:1});
-                        obj.del();
+                        table.reload('listTable');
                     } else {
                         layer.msg(res.msg,{icon:2});
                     }
+                    layer.close(index);
+                }).fail(function(){
+                    layer.close(loadIndex);
+                    layer.msg('网络错误，请稍后重试',{icon:2});
                     layer.close(index);
                 });
             });

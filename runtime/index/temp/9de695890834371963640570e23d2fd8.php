@@ -1,4 +1,4 @@
-<?php /*a:3:{s:59:"D:\phpstudy_pro\WWW\youshop\app\index\view\about\index.html";i:1776107280;s:61:"D:\phpstudy_pro\WWW\youshop\app\index\view\public\header.html";i:1776107245;s:61:"D:\phpstudy_pro\WWW\youshop\app\index\view\public\footer.html";i:1776107252;}*/ ?>
+<?php /*a:3:{s:59:"D:\phpstudy_pro\WWW\youshop\app\index\view\about\index.html";i:1776167428;s:61:"D:\phpstudy_pro\WWW\youshop\app\index\view\public\header.html";i:1776167428;s:61:"D:\phpstudy_pro\WWW\youshop\app\index\view\public\footer.html";i:1776167428;}*/ ?>
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>

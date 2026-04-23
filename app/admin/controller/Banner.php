@@ -2,6 +2,7 @@
 
 namespace app\admin\controller;
 
+
 use app\common\model\Banner as BannerModel;
 use think\facade\View;
 

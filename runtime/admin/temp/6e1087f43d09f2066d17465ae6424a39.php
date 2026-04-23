@@ -1,5 +1,5 @@
-<?php /*a:1:{s:59:"D:\phpstudy_pro\WWW\youshop\app\admin\view\index\index.html";i:1776143163;}*/ ?>
-﻿<!DOCTYPE html>
+<?php /*a:1:{s:59:"D:\phpstudy_pro\WWW\youshop\app\admin\view\index\index.html";i:1776167486;}*/ ?>
+﻿﻿<!DOCTYPE html>
 <html>
 <head>
     <meta charset="utf-8">

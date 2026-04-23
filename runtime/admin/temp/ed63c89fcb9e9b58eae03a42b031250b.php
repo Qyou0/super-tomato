@@ -1,4 +1,4 @@
-<?php /*a:1:{s:61:"D:\phpstudy_pro\WWW\youshop\app\admin\view\index\welcome.html";i:1776111459;}*/ ?>
+<?php /*a:1:{s:61:"D:\phpstudy_pro\WWW\youshop\app\admin\view\index\welcome.html";i:1776167427;}*/ ?>
 <!DOCTYPE html>
 <html>
 <head>
